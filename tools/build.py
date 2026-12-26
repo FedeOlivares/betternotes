@@ -4,7 +4,10 @@ Run `python3 tools/build.py` from the repo root, then commit the generated HTML.
 import html, os
 
 EMAIL = "ramblaapps@gmail.com"
+# Store pages. While one is empty its badge is a dead link and the home page says "Coming soon".
+STORES = {"apple": "", "play": ""}
 UPDATED = {"en": "18 December 2026", "es": "18 de diciembre de 2026", "pt": "18 de dezembro de 2026"}
+UPDATED_IOS = {"en": "26 December 2026", "es": "26 de diciembre de 2026", "pt": "26 de dezembro de 2026"}
 
 L = {}
 L["en"] = dict(
@@ -15,8 +18,8 @@ L["en"] = dict(
     pills=("No account", "No ads", "No cloud"),
     h1="Notes and PDFs, made for the stylus.",
     lead="Write, draw, annotate PDFs, plan your year and keep your study material in notebooks. It all stays on your device, and handwriting search runs on it too.",
-    download="Coming soon on Google Play", policy="Privacy policy",
-    note="Needs Android 15 or newer. Built for tablets with a stylus and tested on multiple Android tablets. The app is in English and Spanish.",
+    soon="Coming soon", apple="Download on the App Store", play="Get it on Google Play", policy="Privacy policy",
+    note="Needs Android 15 or newer; the iPad version needs iPadOS 26 or newer. Built for tablets with a stylus and tested on multiple Android tablets. The app is in English and Spanish.",
     feat_h="What you can do",
     tabs=(
         ("Draw", "Write the way you think", ["Pen, pencil, highlighter and creative brushes such as oil, watercolor and comics", "Pressure sensitivity, stabilization and a stylus eraser end", "Shape recognition: hold the pen still and a rough shape turns clean", "Paint bucket, shapes, arrows and tape"]),
@@ -28,6 +31,8 @@ L["en"] = dict(
     alts=("The library", "The new notebook sheet", "A planner page with the pen settings", "A selected shape with its menu"),
     tagline="Your notes stay on your device.", contact="Contact", rights="All rights reserved.",
     fonts="Font: Plus Jakarta Sans, SIL Open Font License.",
+    policies=("Privacy (Android)", "Privacy (iPad and iPhone)"),
+    marks="Apple, the Apple logo, iPad and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and Android are trademarks of Google LLC.",
     langlabel="Language",
 )
 L["es"] = dict(
@@ -38,8 +43,8 @@ L["es"] = dict(
     pills=("Sin cuenta", "Sin anuncios", "Sin nube"),
     h1="Notas y PDF, hechos para el lápiz.",
     lead="Escribe, dibuja, anota PDF, planifica tu año y reúne tu material de estudio en cuadernos. Todo se queda en tu dispositivo, y la búsqueda de escritura a mano también funciona en él.",
-    download="Próximamente en Google Play", policy="Política de privacidad",
-    note="Requiere Android 15 o superior. Hecha para tablets con lápiz y probada en varias tablets Android. La app está en inglés y español.",
+    soon="Próximamente", apple="Consíguelo en el App Store", play="Disponible en Google Play", policy="Política de privacidad",
+    note="Requiere Android 15 o superior; la versión para iPad requiere iPadOS 26 o superior. Hecha para tablets con lápiz y probada en varias tablets Android. La app está en inglés y español.",
     feat_h="Qué puedes hacer",
     tabs=(
         ("Dibujar", "Escribe como piensas", ["Pluma, lápiz, resaltador y pinceles creativos como óleo, acuarela y cómic", "Sensibilidad a la presión, estabilización y el extremo borrador del lápiz", "Reconocimiento de formas: mantén quieto el lápiz y un trazo imperfecto se vuelve una forma limpia", "Bote de pintura, formas, flechas y cinta"]),
@@ -51,6 +56,8 @@ L["es"] = dict(
     alts=("La biblioteca", "La hoja de cuaderno nuevo", "Una página de agenda con los ajustes de la pluma", "Una forma seleccionada con su menú"),
     tagline="Tus notas se quedan en tu dispositivo.", contact="Contacto", rights="Todos los derechos reservados.",
     fonts="Tipografía: Plus Jakarta Sans, licencia SIL Open Font.",
+    policies=("Privacidad (Android)", "Privacidad (iPad y iPhone)"),
+    marks="Apple, el logotipo de Apple, iPad y iPhone son marcas de Apple Inc., registradas en EE. UU. y en otros países. App Store es una marca de servicio de Apple Inc. Google Play y Android son marcas de Google LLC.",
     langlabel="Idioma",
 )
 L["pt"] = dict(
@@ -61,8 +68,8 @@ L["pt"] = dict(
     pills=("Sem conta", "Sem anúncios", "Sem nuvem"),
     h1="Anotações e PDFs, feitos para a caneta.",
     lead="Escreva, desenhe, anote PDFs, planeje o seu ano e reúna o seu material de estudo em cadernos. Tudo fica no seu dispositivo, e a busca por escrita à mão também roda nele.",
-    download="Em breve no Google Play", policy="Política de privacidade",
-    note="Requer Android 15 ou mais recente. Feito para tablets com caneta e testado em vários tablets Android. O app está em inglês e espanhol; esta página também está em português.",
+    soon="Em breve", apple="Baixar na App Store", play="Disponível no Google Play", policy="Política de privacidade",
+    note="Requer Android 15 ou mais recente; a versão para iPad requer iPadOS 26 ou mais recente. Feito para tablets com caneta e testado em vários tablets Android. O app está em inglês e espanhol; esta página também está em português.",
     feat_h="O que você pode fazer",
     tabs=(
         ("Desenhar", "Escreva do jeito que você pensa", ["Caneta, lápis, marca-texto e pincéis criativos, como óleo, aquarela e quadrinhos", "Sensibilidade à pressão, estabilização e a ponta borracha da caneta", "Reconhecimento de formas: segure a caneta parada e um traço torto vira uma forma limpa", "Balde de tinta, formas, setas e fita"]),
@@ -74,6 +81,8 @@ L["pt"] = dict(
     alts=("A biblioteca", "A folha de novo caderno", "Uma página de planner com as configurações da caneta", "Uma forma selecionada com o seu menu"),
     tagline="Suas anotações ficam no seu dispositivo.", contact="Contato", rights="Todos os direitos reservados.",
     fonts="Fonte: Plus Jakarta Sans, licença SIL Open Font.",
+    policies=("Privacidade (Android)", "Privacidade (iPad e iPhone)"),
+    marks="Apple, o logotipo da Apple, iPad e iPhone são marcas da Apple Inc., registradas nos EUA e em outros países. App Store é uma marca de serviço da Apple Inc. Google Play e Android são marcas do Google LLC.",
     langlabel="Idioma",
 )
 
@@ -102,7 +111,7 @@ P["en"] = dict(
     h_kids="Children", kids="BetterNotes is not directed at children under 13 and the developer does not knowingly collect data from anyone.",
     h_choice="Your choices", choice="You can deny or withdraw any permission in Android settings. The app keeps working without the camera, microphone, photos and notifications; only the related features are unavailable. To remove all data held by the app, uninstall it or clear its storage in Android settings.",
     h_change="Changes to this policy", change="If the app changes in a way that affects this policy, this page is updated and the date above changes.",
-    h_contact="Contact", contact="Privacy questions:",
+    h_contact="Contact", contact="Privacy questions:", other="This page is about the Android app. For iPad and iPhone, see the",
 )
 P["es"] = dict(
     title="Política de privacidad: BetterNotes", h1="Política de privacidad", home="Inicio",
@@ -128,7 +137,7 @@ P["es"] = dict(
     h_kids="Menores", kids="BetterNotes no está dirigida a menores de 13 años y el desarrollador no recopila a sabiendas datos de nadie.",
     h_choice="Tus opciones", choice="Puedes denegar o retirar cualquier permiso en los ajustes de Android. La app sigue funcionando sin la cámara, el micrófono, las fotos y las notificaciones; solo dejan de estar disponibles las funciones relacionadas. Para borrar todos los datos que tiene la app, desinstálala o borra su almacenamiento en los ajustes de Android.",
     h_change="Cambios en esta política", change="Si la app cambia de una forma que afecte a esta política, esta página se actualiza y cambia la fecha de arriba.",
-    h_contact="Contacto", contact="Preguntas sobre privacidad:",
+    h_contact="Contacto", contact="Preguntas sobre privacidad:", other="Esta página es sobre la app para Android. Para iPad y iPhone, consulta la",
 )
 P["pt"] = dict(
     title="Política de privacidade: BetterNotes", h1="Política de privacidade", home="Início",
@@ -154,7 +163,73 @@ P["pt"] = dict(
     h_kids="Crianças", kids="O BetterNotes não é voltado a menores de 13 anos e o desenvolvedor não coleta dados de ninguém de forma consciente.",
     h_choice="Suas escolhas", choice="Você pode negar ou retirar qualquer permissão nas configurações do Android. O app continua funcionando sem a câmera, o microfone, as fotos e as notificações; apenas os recursos relacionados ficam indisponíveis. Para remover todos os dados que o app guarda, desinstale-o ou limpe o armazenamento dele nas configurações do Android.",
     h_change="Mudanças nesta política", change="Se o app mudar de um modo que afete esta política, esta página é atualizada e a data acima muda.",
-    h_contact="Contato", contact="Dúvidas sobre privacidade:",
+    h_contact="Contato", contact="Dúvidas sobre privacidade:", other="Esta página é sobre o app para Android. Para iPad e iPhone, consulte a",
+)
+
+# The iPad and iPhone app. Only what differs from P; checked against the code of betternotes-ios.
+IOS = {}
+IOS["en"] = dict(
+    title="Privacy policy for iPad and iPhone: BetterNotes", h1="Privacy policy for iPad and iPhone",
+    updated="Last updated: {d}. App: BetterNotes for iPad and iPhone (bundle ID <code>com.fedeolivares.betternotes</code>).",
+    other="This page is about the iPad and iPhone app. For Android, see",
+    intro="BetterNotes works on your device. It has no account, no ads, no cloud storage of its own and no sync, and the developer runs no server that the app talks to. The app makes no web requests. This page says exactly what the app stores and what it can access.",
+    stay="Your notebooks, PDFs, pictures, videos, audio recordings, fonts, stickers and settings are stored in the app's private storage on your device. The app does not upload them, and the developer cannot see them.</p>\n<p>If you back up your device with iCloud or to a computer, the system includes the app's notes and settings in that backup, so that you can get them back on a new device. That backup is yours: Apple or your computer keeps it, not the developer, and you can turn it off for this app in your iCloud settings.</p>\n<p>Files you export, such as a PDF or a notebook file, are saved where you choose. If you choose a folder of a cloud service, such as iCloud Drive, that service receives the file.",
+    h_perm="What the app can access, and what for", th=("Access", "Used for"),
+    perms=(
+        ("Camera", "Only when you take a photo or scan a paper. The picture is added to your note."),
+        ("Microphone", "Only when you record audio in a note. The recording is saved in your note."),
+        ("Photos", "To show your recent pictures in the image tool so you can add one. You can allow all your photos, only some, or none. Choosing a picture or video with the system's photo picker works without this permission."),
+        ("Notifications", "The Pomodoro timer's end-of-phase notice. It is scheduled on the device only."),
+        ("Clipboard", "Read only when you paste or open the clipboard list in the app. The list is temporary and is emptied when the app starts again."),
+    ),
+    perm_after="What you add to a note this way stays in your notes, on the device.",
+    h_ml="Handwriting recognition",
+    ml1="Handwriting search, and turning handwriting into text, use features that Apple includes in the system (Vision or PencilKit, depending on the iPadOS or iOS version). They run on the device. The app downloads nothing for this, and your handwriting and notes are not sent for recognition.",
+    ml2="The iPad and iPhone app does not include Google ML Kit, which the Android app uses.", ml3="",
+    nots=("No account or sign-in.", "No advertising, and no advertising identifier.", "No analytics or crash-reporting service in the app. If you chose in your device's settings to share analytics with app developers, Apple may give the developer crash reports and usage statistics.", "No tracking, and no selling or sharing of personal data by the developer.", "No location access, no contacts, no calendar access."),
+    choice="You can deny or withdraw any permission in the Settings app. The app keeps working without the camera, microphone, photos and notifications; only the related features are unavailable. To remove all data the app keeps on the device, delete the app (offloading it keeps the data). Copies in your backups, and files you exported, stay until you delete them.",
+)
+IOS["es"] = dict(
+    title="Política de privacidad para iPad y iPhone: BetterNotes", h1="Política de privacidad para iPad y iPhone",
+    updated="Última actualización: {d}. App: BetterNotes para iPad y iPhone (identificador <code>com.fedeolivares.betternotes</code>).",
+    other="Esta página es sobre la app para iPad y iPhone. Para Android, consulta",
+    intro="BetterNotes funciona en tu dispositivo. No tiene cuenta, anuncios, almacenamiento propio en la nube ni sincronización, y el desarrollador no tiene ningún servidor con el que hable la app. La app no hace solicitudes web. Esta página explica exactamente qué guarda la app y a qué puede acceder.",
+    stay="Tus cuadernos, PDF, imágenes, videos, grabaciones de audio, tipografías, stickers y ajustes se guardan en el almacenamiento privado de la app en tu dispositivo. La app no los sube, y el desarrollador no puede verlos.</p>\n<p>Si haces una copia de seguridad de tu dispositivo con iCloud o en una computadora, el sistema incluye en ella las notas y los ajustes de la app, para que puedas recuperarlos en un dispositivo nuevo. Esa copia es tuya: la guarda Apple o tu computadora, no el desarrollador, y puedes desactivarla para esta app en los ajustes de iCloud.</p>\n<p>Los archivos que exportas, como un PDF o un archivo de cuaderno, se guardan donde tú eliges. Si eliges una carpeta de un servicio en la nube, como iCloud Drive, ese servicio recibe el archivo.",
+    h_perm="A qué puede acceder la app y para qué", th=("Acceso", "Para qué se usa"),
+    perms=(
+        ("Cámara", "Solo cuando tomas una foto o escaneas un papel. La imagen se agrega a tu nota."),
+        ("Micrófono", "Solo cuando grabas audio en una nota. La grabación se guarda en tu nota."),
+        ("Fotos", "Para mostrar tus imágenes recientes en la herramienta de imagen y que puedas agregar una. Puedes permitir todas tus fotos, solo algunas o ninguna. Elegir una imagen o un video con el selector de fotos del sistema funciona sin este permiso."),
+        ("Notificaciones", "El aviso de fin de fase del temporizador Pomodoro. Se programa solo en el dispositivo."),
+        ("Portapapeles", "Se lee solo cuando pegas o abres la lista del portapapeles en la app. La lista es temporal y se vacía cuando la app vuelve a iniciarse."),
+    ),
+    perm_after="Lo que agregas a una nota de esta forma se queda en tus notas, en el dispositivo.",
+    h_ml="Reconocimiento de escritura a mano",
+    ml1="La búsqueda de escritura a mano y la conversión de escritura en texto usan funciones que Apple incluye en el sistema (Vision o PencilKit, según la versión de iPadOS o iOS). Funcionan en el dispositivo. La app no descarga nada para esto, y tu escritura a mano y tus notas no se envían para el reconocimiento.",
+    ml2="La app para iPad y iPhone no incluye ML Kit de Google, que sí usa la app para Android.", ml3="",
+    nots=("Sin cuenta ni inicio de sesión.", "Sin publicidad y sin identificador de publicidad.", "Sin servicio de analíticas ni de informes de fallos en la app. Si elegiste en los ajustes de tu dispositivo compartir análisis con los desarrolladores de apps, Apple puede entregar al desarrollador informes de fallos y estadísticas de uso.", "Sin rastreo, y sin venta ni intercambio de datos personales por parte del desarrollador.", "Sin acceso a la ubicación, a los contactos ni al calendario."),
+    choice="Puedes denegar o retirar cualquier permiso en la app Configuración (Ajustes). La app sigue funcionando sin la cámara, el micrófono, las fotos y las notificaciones; solo dejan de estar disponibles las funciones relacionadas. Para borrar todos los datos que la app guarda en el dispositivo, elimina la app (si solo la descargas para liberar espacio, los datos se conservan). Las copias en tus copias de seguridad y los archivos que exportaste permanecen hasta que los borres.",
+)
+IOS["pt"] = dict(
+    title="Política de privacidade para iPad e iPhone: BetterNotes", h1="Política de privacidade para iPad e iPhone",
+    updated="Última atualização: {d}. App: BetterNotes para iPad e iPhone (identificador <code>com.fedeolivares.betternotes</code>).",
+    other="Esta página é sobre o app para iPad e iPhone. Para Android, consulte",
+    intro="O BetterNotes funciona no seu dispositivo. Não tem conta, anúncios, armazenamento próprio na nuvem nem sincronização, e o desenvolvedor não mantém nenhum servidor com o qual o app se comunique. O app não faz requisições à web. Esta página diz exatamente o que o app guarda e ao que ele pode ter acesso.",
+    stay="Seus cadernos, PDFs, imagens, vídeos, gravações de áudio, fontes, stickers e configurações ficam no armazenamento privado do app no seu dispositivo. O app não os envia, e o desenvolvedor não consegue vê-los.</p>\n<p>Se você faz backup do dispositivo com o iCloud ou em um computador, o sistema inclui nele as anotações e as configurações do app, para que você possa recuperá-las em um dispositivo novo. Esse backup é seu: quem o guarda é a Apple ou o seu computador, não o desenvolvedor, e você pode desativá-lo para este app nos ajustes do iCloud.</p>\n<p>Os arquivos que você exporta, como um PDF ou um arquivo de caderno, são salvos onde você escolher. Se você escolher uma pasta de um serviço na nuvem, como o iCloud Drive, esse serviço recebe o arquivo.",
+    h_perm="Ao que o app pode ter acesso e para quê", th=("Acesso", "Para que é usado"),
+    perms=(
+        ("Câmera", "Somente quando você tira uma foto ou digitaliza um papel. A imagem é adicionada à sua anotação."),
+        ("Microfone", "Somente quando você grava áudio em uma anotação. A gravação é salva na sua anotação."),
+        ("Fotos", "Para mostrar suas imagens recentes na ferramenta de imagem, para que você possa adicionar uma. Você pode permitir todas as suas fotos, só algumas ou nenhuma. Escolher uma imagem ou um vídeo com o seletor de fotos do sistema funciona sem essa permissão."),
+        ("Notificações", "O aviso de fim de fase do temporizador Pomodoro. Ele é agendado somente no dispositivo."),
+        ("Área de transferência", "Lida somente quando você cola ou abre a lista da área de transferência no app. A lista é temporária e é esvaziada quando o app inicia de novo."),
+    ),
+    perm_after="O que você adiciona a uma anotação dessa forma fica nas suas anotações, no dispositivo.",
+    h_ml="Reconhecimento de escrita à mão",
+    ml1="A busca por escrita à mão e a conversão de escrita em texto usam recursos que a Apple inclui no sistema (Vision ou PencilKit, dependendo da versão do iPadOS ou iOS). Eles rodam no dispositivo. O app não baixa nada para isso, e sua escrita à mão e suas anotações não são enviadas para reconhecimento.",
+    ml2="O app para iPad e iPhone não inclui o ML Kit do Google, que o app para Android usa.", ml3="",
+    nots=("Sem conta nem login.", "Sem publicidade e sem identificador de publicidade.", "Sem serviço de análises ou de relatórios de falhas no app. Se você escolheu nos ajustes do dispositivo compartilhar análises com desenvolvedores de apps, a Apple pode fornecer ao desenvolvedor relatórios de falhas e estatísticas de uso.", "Sem rastreamento, e sem venda ou compartilhamento de dados pessoais pelo desenvolvedor.", "Sem acesso à localização, aos contatos nem à agenda."),
+    choice="Você pode negar ou retirar qualquer permissão no app Ajustes. O app continua funcionando sem a câmera, o microfone, as fotos e as notificações; apenas os recursos relacionados ficam indisponíveis. Para remover todos os dados que o app guarda no dispositivo, apague o app (se você só desinstalá-lo para liberar espaço, os dados são mantidos). As cópias nos seus backups e os arquivos que você exportou permanecem até você apagá-los.",
 )
 
 TAB_COLORS = ("--draw", "--insert", "--aids", "--pages")
@@ -199,12 +274,26 @@ def footer(lang):
     up = "" if lang["prefix"] == "" else "../"
     return f"""<footer><div class="wrap">
   <span>© 2026 BetterNotes. {lang['rights']}</span>
-  <span><a href="privacy.html">{lang['nav'][2]}</a> · <a href="mailto:{EMAIL}">{lang['contact']}: {EMAIL}</a></span>
-  <span class="small">{lang['fonts']} <a href="{up}fonts/OFL.txt">OFL</a></span>
+  <span><a href="privacy.html">{lang['policies'][0]}</a> · <a href="privacy-ios.html">{lang['policies'][1]}</a> · <a href="mailto:{EMAIL}">{lang['contact']}: {EMAIL}</a></span>
+  <span class="small">{lang['fonts']} <a href="{up}fonts/OFL.txt">OFL</a><br>{lang['marks']}</span>
 </div></footer>
 </body>
 </html>
 """
+
+def badges(lang):
+    """The store badges. A store without a page yet gets a link that goes nowhere."""
+    up = "" if lang["prefix"] == "" else "../"
+    def badge(store, cls, inside):
+        url = STORES[store]
+        go = f'href="{e(url)}"' if url else 'role="link" aria-disabled="true"'
+        return f'<a class="{cls}" {go}>{inside}</a>'
+    # Apple's own artwork, and first in the row, as Apple asks. Never redraw or translate it by hand.
+    apple = badge("apple", "badge", f'<img src="{up}img/app-store-badge.svg" alt="{e(lang["apple"])}" width="150" height="50">')
+    # Plain text until Google's own badge is in img/ (see README).
+    play = badge("play", "badge text", e(lang["play"]))
+    soon = "" if all(STORES.values()) else f'<p class="soon">{lang["soon"]}</p>'
+    return f'{soon}<div class="badges">{apple}{play}<a class="btn" href="privacy.html">{lang["policy"]}</a></div>'
 
 def index(lang):
     up = "" if lang["prefix"] == "" else "../"
@@ -224,8 +313,7 @@ def index(lang):
       <ul class="pills"><li>{p[0]}</li><li>{p[1]}</li><li>{p[2]}</li></ul>
       <h1>{e(lang['h1'])}</h1>
       <p class="lead">{e(lang['lead'])}</p>
-      <span class="btn">{lang['download']}</span>
-      <a class="btn ghost" href="privacy.html">{lang['policy']}</a>
+      {badges(lang)}
       <p class="note">{e(lang['note'])}</p>
     </div>
     <img src="{up}img/library.webp" alt="{e(lang['alts'][0])}" width="720" height="1080">
@@ -246,14 +334,18 @@ def index(lang):
 </main>
 """ + footer(lang)
 
-def privacy(lang):
-    t = P[lang["code"]]
+def privacy(lang, ios=False):
+    t = P[lang["code"]] | (IOS[lang["code"]] if ios else {})
+    page, other = ("privacy-ios.html", "privacy.html") if ios else ("privacy.html", "privacy-ios.html")
+    updated = (UPDATED_IOS if ios else UPDATED)[lang["code"]]
     rows = "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in t["perms"])
+    reading = "\n".join(f"<p>{t[k]}</p>" for k in ("ml1", "ml2", "ml3") if t[k])
     nots = "".join(f"<li>{e(x)}</li>" for x in t["nots"])
-    return head(lang, t["title"], "") + header(lang, "privacy.html") + f"""
+    return head(lang, t["title"], "") + header(lang, page) + f"""
 <main class="wrap"><article>
 <h1>{t['h1']}</h1>
-<p class="updated">{t['updated'].format(d=UPDATED[lang['code']])}</p>
+<p class="updated">{t['updated'].format(d=updated)}</p>
+<p class="updated">{t['other']} <a href="{other}">{lang['policies'][0 if ios else 1]}</a>.</p>
 <p>{t['intro']}</p>
 <h2>{t['h_stay']}</h2>
 <p>{t['stay']}</p>
@@ -264,9 +356,7 @@ def privacy(lang):
 </table>
 <p>{t['perm_after']}</p>
 <h2>{t['h_ml']}</h2>
-<p>{t['ml1']}</p>
-<p>{t['ml2']}</p>
-<p>{t['ml3']}</p>
+{reading}
 <h2>{t['h_not']}</h2>
 <ul>{nots}</ul>
 <h2>{t['h_kids']}</h2>
@@ -285,4 +375,5 @@ for lang in L.values():
     d = os.path.join(root, lang["prefix"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(index(lang))
     open(os.path.join(d, "privacy.html"), "w", encoding="utf-8").write(privacy(lang))
+    open(os.path.join(d, "privacy-ios.html"), "w", encoding="utf-8").write(privacy(lang, ios=True))
 print("built", ", ".join(L))
