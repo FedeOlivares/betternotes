@@ -43,7 +43,7 @@ L["es"] = dict(
     pills=("Sin cuenta", "Sin anuncios", "Sin nube"),
     h1="Notas y PDF, hechos para el lápiz.",
     lead="Escribe, dibuja, anota PDF, planifica tu año y reúne tu material de estudio en cuadernos. Todo se queda en tu dispositivo, y la búsqueda de escritura a mano también funciona en él.",
-    soon="Próximamente", apple="Consíguelo en el App Store", play="Disponible en Google Play", policy="Política de privacidad",
+    soon="Próximamente", apple="Descárgalo en el App Store", play="Descargar en Google Play", policy="Política de privacidad",
     note="Requiere Android 15 o superior; la versión para iPad requiere iPadOS 26 o superior. Hecha para tablets con lápiz y probada en varias tablets Android. La app está en inglés y español.",
     feat_h="Qué puedes hacer",
     tabs=(
@@ -284,14 +284,13 @@ def footer(lang):
 def badges(lang):
     """The store badges. A store without a page yet gets a link that goes nowhere."""
     up = "" if lang["prefix"] == "" else "../"
-    def badge(store, cls, inside):
+    def badge(store, art):
         url = STORES[store]
         go = f'href="{e(url)}"' if url else 'role="link" aria-disabled="true"'
-        return f'<a class="{cls}" {go}>{inside}</a>'
-    # Apple's own artwork, and first in the row, as Apple asks. Never redraw or translate it by hand.
-    apple = badge("apple", "badge", f'<img src="{up}img/app-store-badge.svg" alt="{e(lang["apple"])}" width="150" height="50">')
-    # Plain text until Google's own badge is in img/ (see README).
-    play = badge("play", "badge text", e(lang["play"]))
+        return f'<a class="badge" {go}><img src="{up}img/{art}" alt="{e(lang[store])}" height="50"></a>'
+    # The stores' own artwork, Apple's first in the row, as Apple asks. Never redraw or translate it by hand.
+    apple = badge("apple", f"app-store-{lang['code']}.svg")
+    play = badge("play", f"google-play-{lang['code']}.png")
     soon = "" if all(STORES.values()) else f'<p class="soon">{lang["soon"]}</p>'
     return f'{soon}<div class="badges">{apple}{play}<a class="btn" href="privacy.html">{lang["policy"]}</a></div>'
 
