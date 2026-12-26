@@ -170,7 +170,7 @@ P["pt"] = dict(
 IOS = {}
 IOS["en"] = dict(
     title="Privacy policy for iPad and iPhone: BetterNotes", h1="Privacy policy for iPad and iPhone",
-    updated="Last updated: {d}. App: BetterNotes for iPad and iPhone (bundle ID <code>com.fedeolivares.betternotes</code>).",
+    updated="Last updated: {d}. App: BetterNotes for iPad and iPhone (bundle ID <code>app.betternotes.ios</code>).",
     other="This page is about the iPad and iPhone app. For Android, see",
     intro="BetterNotes works on your device. It has no account, no ads, no cloud storage of its own and no sync, and the developer runs no server that the app talks to. The app makes no web requests. This page says exactly what the app stores and what it can access.",
     stay="Your notebooks, PDFs, pictures, videos, audio recordings, fonts, stickers and settings are stored in the app's private storage on your device. The app does not upload them, and the developer cannot see them.</p>\n<p>If you back up your device with iCloud or to a computer, the system includes the app's notes and settings in that backup, so that you can get them back on a new device. That backup is yours: Apple or your computer keeps it, not the developer, and you can turn it off for this app in your iCloud settings.</p>\n<p>Files you export, such as a PDF or a notebook file, are saved where you choose. If you choose a folder of a cloud service, such as iCloud Drive, that service receives the file.",
@@ -191,7 +191,7 @@ IOS["en"] = dict(
 )
 IOS["es"] = dict(
     title="Política de privacidad para iPad y iPhone: BetterNotes", h1="Política de privacidad para iPad y iPhone",
-    updated="Última actualización: {d}. App: BetterNotes para iPad y iPhone (identificador <code>com.fedeolivares.betternotes</code>).",
+    updated="Última actualización: {d}. App: BetterNotes para iPad y iPhone (identificador <code>app.betternotes.ios</code>).",
     other="Esta página es sobre la app para iPad y iPhone. Para Android, consulta",
     intro="BetterNotes funciona en tu dispositivo. No tiene cuenta, anuncios, almacenamiento propio en la nube ni sincronización, y el desarrollador no tiene ningún servidor con el que hable la app. La app no hace solicitudes web. Esta página explica exactamente qué guarda la app y a qué puede acceder.",
     stay="Tus cuadernos, PDF, imágenes, videos, grabaciones de audio, tipografías, stickers y ajustes se guardan en el almacenamiento privado de la app en tu dispositivo. La app no los sube, y el desarrollador no puede verlos.</p>\n<p>Si haces una copia de seguridad de tu dispositivo con iCloud o en una computadora, el sistema incluye en ella las notas y los ajustes de la app, para que puedas recuperarlos en un dispositivo nuevo. Esa copia es tuya: la guarda Apple o tu computadora, no el desarrollador, y puedes desactivarla para esta app en los ajustes de iCloud.</p>\n<p>Los archivos que exportas, como un PDF o un archivo de cuaderno, se guardan donde tú eliges. Si eliges una carpeta de un servicio en la nube, como iCloud Drive, ese servicio recibe el archivo.",
@@ -212,7 +212,7 @@ IOS["es"] = dict(
 )
 IOS["pt"] = dict(
     title="Política de privacidade para iPad e iPhone: BetterNotes", h1="Política de privacidade para iPad e iPhone",
-    updated="Última atualização: {d}. App: BetterNotes para iPad e iPhone (identificador <code>com.fedeolivares.betternotes</code>).",
+    updated="Última atualização: {d}. App: BetterNotes para iPad e iPhone (identificador <code>app.betternotes.ios</code>).",
     other="Esta página é sobre o app para iPad e iPhone. Para Android, consulte",
     intro="O BetterNotes funciona no seu dispositivo. Não tem conta, anúncios, armazenamento próprio na nuvem nem sincronização, e o desenvolvedor não mantém nenhum servidor com o qual o app se comunique. O app não faz requisições à web. Esta página diz exatamente o que o app guarda e ao que ele pode ter acesso.",
     stay="Seus cadernos, PDFs, imagens, vídeos, gravações de áudio, fontes, stickers e configurações ficam no armazenamento privado do app no seu dispositivo. O app não os envia, e o desenvolvedor não consegue vê-los.</p>\n<p>Se você faz backup do dispositivo com o iCloud ou em um computador, o sistema inclui nele as anotações e as configurações do app, para que você possa recuperá-las em um dispositivo novo. Esse backup é seu: quem o guarda é a Apple ou o seu computador, não o desenvolvedor, e você pode desativá-lo para este app nos ajustes do iCloud.</p>\n<p>Os arquivos que você exporta, como um PDF ou um arquivo de caderno, são salvos onde você escolher. Se você escolher uma pasta de um serviço na nuvem, como o iCloud Drive, esse serviço recebe o arquivo.",
