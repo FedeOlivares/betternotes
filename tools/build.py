@@ -232,6 +232,52 @@ IOS["pt"] = dict(
     choice="Você pode negar ou retirar qualquer permissão no app Ajustes. O app continua funcionando sem a câmera, o microfone, as fotos e as notificações; apenas os recursos relacionados ficam indisponíveis. Para remover todos os dados que o app guarda no dispositivo, apague o app (se você só desinstalá-lo para liberar espaço, os dados são mantidos). As cópias nos seus backups e os arquivos que você exportou permanecem até você apagá-los.",
 )
 
+# Age suitability page, linked from App Store Connect (Age Suitability URL). Checked against the code of betternotes-ios.
+AGE = {}
+AGE["en"] = dict(
+    title="Age suitability: BetterNotes", h1="Age suitability",
+    updated="Last updated: {d}.",
+    intro="This page is about BetterNotes for iPad and iPhone. BetterNotes is a note-taking and PDF annotation app. It is meant for people aged 13 and older, and it is rated 13+ on the App Store.",
+    h_has="What the app contains",
+    has=["Only what the person writes, draws or adds to their own notebooks, such as PDFs, pictures and recordings.", "Built-in covers, page templates, brushes, stickers and fonts, none of which show violence, sexual content, profanity, drugs, gambling or other mature themes."],
+    h_not="What the app does not have",
+    nots=["No chat, messaging, social features or sharing with other users.", "No web browser and no web requests.", "No ads and no purchases inside the app.", "No account, no location access and no collection of personal data."],
+    h_why="Why 13+",
+    why="Nothing in the app is unsuitable for younger children. The 13+ rating is a choice of the developer: the app is not designed or tested for children, and its privacy policy does not cover children under 13.",
+    h_parents="For parents",
+    parents="Notes stay on the device. You can limit the camera, microphone, photos and notifications in the device's Settings, and use Screen Time to control which apps a child can use.",
+    contact="Questions:",
+)
+AGE["es"] = dict(
+    title="Edad recomendada: BetterNotes", h1="Edad recomendada",
+    updated="Última actualización: {d}.",
+    intro="Esta página es sobre BetterNotes para iPad y iPhone. BetterNotes es una app de notas y anotación de PDF. Está pensada para personas de 13 años o más, y en el App Store tiene la clasificación 13+.",
+    h_has="Qué contiene la app",
+    has=["Solo lo que la persona escribe, dibuja o agrega a sus propios cuadernos, como PDF, imágenes y grabaciones.", "Portadas, plantillas de página, pinceles, stickers y tipografías incluidas, sin violencia, contenido sexual, groserías, drogas, apuestas ni otros temas para adultos."],
+    h_not="Qué no tiene la app",
+    nots=["Sin chat, mensajes, funciones sociales ni intercambio con otros usuarios.", "Sin navegador web y sin solicitudes web.", "Sin anuncios y sin compras dentro de la app.", "Sin cuenta, sin acceso a la ubicación y sin recopilación de datos personales."],
+    h_why="Por qué 13+",
+    why="Nada en la app es inadecuado para niños más pequeños. La clasificación 13+ es una decisión del desarrollador: la app no está diseñada ni probada para niños, y su política de privacidad no cubre a menores de 13 años.",
+    h_parents="Para madres, padres y tutores",
+    parents="Las notas se quedan en el dispositivo. Puedes limitar la cámara, el micrófono, las fotos y las notificaciones en Configuración (Ajustes) del dispositivo, y usar Tiempo en pantalla para decidir qué apps puede usar un niño.",
+    contact="Preguntas:",
+)
+AGE["pt"] = dict(
+    title="Idade recomendada: BetterNotes", h1="Idade recomendada",
+    updated="Última atualização: {d}.",
+    intro="Esta página é sobre o BetterNotes para iPad e iPhone. BetterNotes é um app de notas e anotação de PDF. Ele é destinado a pessoas com 13 anos ou mais, e na App Store tem a classificação 13+.",
+    h_has="O que o app contém",
+    has=["Somente o que a pessoa escreve, desenha ou adiciona aos próprios cadernos, como PDFs, imagens e gravações.", "Capas, modelos de página, pincéis, adesivos e fontes incluídos, sem violência, conteúdo sexual, palavrões, drogas, apostas ou outros temas adultos."],
+    h_not="O que o app não tem",
+    nots=["Sem chat, mensagens, recursos sociais ou compartilhamento com outros usuários.", "Sem navegador web e sem solicitações web.", "Sem anúncios e sem compras dentro do app.", "Sem conta, sem acesso à localização e sem coleta de dados pessoais."],
+    h_why="Por que 13+",
+    why="Nada no app é inadequado para crianças menores. A classificação 13+ é uma escolha do desenvolvedor: o app não foi projetado nem testado para crianças, e sua política de privacidade não cobre menores de 13 anos.",
+    h_parents="Para pais e responsáveis",
+    parents="As notas ficam no dispositivo. Você pode limitar a câmera, o microfone, as fotos e as notificações nos Ajustes do dispositivo e usar o Tempo de Uso para controlar quais apps uma criança pode usar.",
+    contact="Dúvidas:",
+)
+UPDATED_AGE = {"en": "26 December 2026", "es": "26 de diciembre de 2026", "pt": "26 de dezembro de 2026"}
+
 TAB_COLORS = ("--draw", "--insert", "--aids", "--pages")
 SHOTS = ("library", "new-notebook", "planner", "selection")
 e = html.escape
@@ -274,7 +320,7 @@ def footer(lang):
     up = "" if lang["prefix"] == "" else "../"
     return f"""<footer><div class="wrap">
   <span>© 2026 BetterNotes. {lang['rights']}</span>
-  <span><a href="privacy.html">{lang['policies'][0]}</a> · <a href="privacy-ios.html">{lang['policies'][1]}</a> · <a href="mailto:{EMAIL}">{lang['contact']}: {EMAIL}</a></span>
+  <span><a href="privacy.html">{lang['policies'][0]}</a> · <a href="privacy-ios.html">{lang['policies'][1]}</a> · <a href="age-rating.html">{AGE[lang['code']]['h1']}</a> · <a href="mailto:{EMAIL}">{lang['contact']}: {EMAIL}</a></span>
   <span class="small">{lang['fonts']} <a href="{up}fonts/OFL.txt">OFL</a><br>{lang['marks']}</span>
 </div></footer>
 </body>
@@ -369,10 +415,32 @@ def privacy(lang, ios=False):
 </article></main>
 """ + footer(lang)
 
+def age(lang):
+    t = AGE[lang["code"]]
+    has = "".join(f"<li>{e(x)}</li>" for x in t["has"])
+    nots = "".join(f"<li>{e(x)}</li>" for x in t["nots"])
+    return head(lang, t["title"], "") + header(lang, "age-rating.html") + f"""
+<main class="wrap"><article>
+<h1>{e(t['h1'])}</h1>
+<p class="updated">{e(t['updated'].format(d=UPDATED_AGE[lang['code']]))}</p>
+<p>{e(t['intro'])}</p>
+<h2>{e(t['h_has'])}</h2>
+<ul>{has}</ul>
+<h2>{e(t['h_not'])}</h2>
+<ul>{nots}</ul>
+<h2>{e(t['h_why'])}</h2>
+<p>{e(t['why'])}</p>
+<h2>{e(t['h_parents'])}</h2>
+<p>{e(t['parents'])}</p>
+<p>{e(t['contact'])} <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+</article></main>
+""" + footer(lang)
+
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for lang in L.values():
     d = os.path.join(root, lang["prefix"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(index(lang))
     open(os.path.join(d, "privacy.html"), "w", encoding="utf-8").write(privacy(lang))
     open(os.path.join(d, "privacy-ios.html"), "w", encoding="utf-8").write(privacy(lang, ios=True))
+    open(os.path.join(d, "age-rating.html"), "w", encoding="utf-8").write(age(lang))
 print("built", ", ".join(L))
