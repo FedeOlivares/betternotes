@@ -170,7 +170,7 @@ P["pt"] = dict(
 IOS = {}
 IOS["en"] = dict(
     title="Privacy policy for iPad and iPhone: BetterNotes", h1="Privacy policy for iPad and iPhone",
-    updated="Last updated: {d}. App: BetterNotes for iPad and iPhone (bundle ID <code>app.betternotes.ios</code>).",
+    updated="Last updated: {d}. App: BetterNotes for iPad and iPhone (bundle ID <code>app.betternote.ios</code>).",
     other="This page is about the iPad and iPhone app. For Android, see",
     intro="BetterNotes works on your device. It has no account, no ads, no cloud storage of its own and no sync, and the developer runs no server that the app talks to. The app makes no web requests. This page says exactly what the app stores and what it can access.",
     stay="Your notebooks, PDFs, pictures, videos, audio recordings, fonts, stickers and settings are stored in the app's private storage on your device. The app does not upload them, and the developer cannot see them.</p>\n<p>If you back up your device with iCloud or to a computer, the system includes the app's notes and settings in that backup, so that you can get them back on a new device. That backup is yours: Apple or your computer keeps it, not the developer, and you can turn it off for this app in your iCloud settings.</p>\n<p>Files you export, such as a PDF or a notebook file, are saved where you choose. If you choose a folder of a cloud service, such as iCloud Drive, that service receives the file.",
@@ -191,7 +191,7 @@ IOS["en"] = dict(
 )
 IOS["es"] = dict(
     title="Política de privacidad para iPad y iPhone: BetterNotes", h1="Política de privacidad para iPad y iPhone",
-    updated="Última actualización: {d}. App: BetterNotes para iPad y iPhone (identificador <code>app.betternotes.ios</code>).",
+    updated="Última actualización: {d}. App: BetterNotes para iPad y iPhone (identificador <code>app.betternote.ios</code>).",
     other="Esta página es sobre la app para iPad y iPhone. Para Android, consulta",
     intro="BetterNotes funciona en tu dispositivo. No tiene cuenta, anuncios, almacenamiento propio en la nube ni sincronización, y el desarrollador no tiene ningún servidor con el que hable la app. La app no hace solicitudes web. Esta página explica exactamente qué guarda la app y a qué puede acceder.",
     stay="Tus cuadernos, PDF, imágenes, videos, grabaciones de audio, tipografías, stickers y ajustes se guardan en el almacenamiento privado de la app en tu dispositivo. La app no los sube, y el desarrollador no puede verlos.</p>\n<p>Si haces una copia de seguridad de tu dispositivo con iCloud o en una computadora, el sistema incluye en ella las notas y los ajustes de la app, para que puedas recuperarlos en un dispositivo nuevo. Esa copia es tuya: la guarda Apple o tu computadora, no el desarrollador, y puedes desactivarla para esta app en los ajustes de iCloud.</p>\n<p>Los archivos que exportas, como un PDF o un archivo de cuaderno, se guardan donde tú eliges. Si eliges una carpeta de un servicio en la nube, como iCloud Drive, ese servicio recibe el archivo.",
@@ -212,7 +212,7 @@ IOS["es"] = dict(
 )
 IOS["pt"] = dict(
     title="Política de privacidade para iPad e iPhone: BetterNotes", h1="Política de privacidade para iPad e iPhone",
-    updated="Última atualização: {d}. App: BetterNotes para iPad e iPhone (identificador <code>app.betternotes.ios</code>).",
+    updated="Última atualização: {d}. App: BetterNotes para iPad e iPhone (identificador <code>app.betternote.ios</code>).",
     other="Esta página é sobre o app para iPad e iPhone. Para Android, consulte",
     intro="O BetterNotes funciona no seu dispositivo. Não tem conta, anúncios, armazenamento próprio na nuvem nem sincronização, e o desenvolvedor não mantém nenhum servidor com o qual o app se comunique. O app não faz requisições à web. Esta página diz exatamente o que o app guarda e ao que ele pode ter acesso.",
     stay="Seus cadernos, PDFs, imagens, vídeos, gravações de áudio, fontes, stickers e configurações ficam no armazenamento privado do app no seu dispositivo. O app não os envia, e o desenvolvedor não consegue vê-los.</p>\n<p>Se você faz backup do dispositivo com o iCloud ou em um computador, o sistema inclui nele as anotações e as configurações do app, para que você possa recuperá-las em um dispositivo novo. Esse backup é seu: quem o guarda é a Apple ou o seu computador, não o desenvolvedor, e você pode desativá-lo para este app nos ajustes do iCloud.</p>\n<p>Os arquivos que você exporta, como um PDF ou um arquivo de caderno, são salvos onde você escolher. Se você escolher uma pasta de um serviço na nuvem, como o iCloud Drive, esse serviço recebe o arquivo.",
@@ -231,6 +231,52 @@ IOS["pt"] = dict(
     nots=("Sem conta nem login.", "Sem publicidade e sem identificador de publicidade.", "Sem serviço de análises ou de relatórios de falhas no app. Se você escolheu nos ajustes do dispositivo compartilhar análises com desenvolvedores de apps, a Apple pode fornecer ao desenvolvedor relatórios de falhas e estatísticas de uso.", "Sem rastreamento, e sem venda ou compartilhamento de dados pessoais pelo desenvolvedor.", "Sem acesso à localização, aos contatos nem à agenda."),
     choice="Você pode negar ou retirar qualquer permissão no app Ajustes. O app continua funcionando sem a câmera, o microfone, as fotos e as notificações; apenas os recursos relacionados ficam indisponíveis. Para remover todos os dados que o app guarda no dispositivo, apague o app (se você só desinstalá-lo para liberar espaço, os dados são mantidos). As cópias nos seus backups e os arquivos que você exportou permanecem até você apagá-los.",
 )
+
+# Age suitability page, linked from App Store Connect (Age Suitability URL). Checked against the code of betternotes-ios.
+AGE = {}
+AGE["en"] = dict(
+    title="Age suitability: BetterNotes", h1="Age suitability",
+    updated="Last updated: {d}.",
+    intro="This page is about BetterNotes for iPad and iPhone. BetterNotes is a note-taking and PDF annotation app. It is meant for people aged 13 and older, and it is rated 13+ on the App Store.",
+    h_has="What the app contains",
+    has=["Only what the person writes, draws or adds to their own notebooks, such as PDFs, pictures and recordings.", "Built-in covers, page templates, brushes, stickers and fonts, none of which show violence, sexual content, profanity, drugs, gambling or other mature themes."],
+    h_not="What the app does not have",
+    nots=["No chat, messaging, social features or sharing with other users.", "No web browser and no web requests.", "No ads and no purchases inside the app.", "No account, no location access and no collection of personal data."],
+    h_why="Why 13+",
+    why="Nothing in the app is unsuitable for younger children. The 13+ rating is a choice of the developer: the app is not designed or tested for children, and its privacy policy does not cover children under 13.",
+    h_parents="For parents",
+    parents="Notes stay on the device. You can limit the camera, microphone, photos and notifications in the device's Settings, and use Screen Time to control which apps a child can use.",
+    contact="Questions:",
+)
+AGE["es"] = dict(
+    title="Edad recomendada: BetterNotes", h1="Edad recomendada",
+    updated="Última actualización: {d}.",
+    intro="Esta página es sobre BetterNotes para iPad y iPhone. BetterNotes es una app de notas y anotación de PDF. Está pensada para personas de 13 años o más, y en el App Store tiene la clasificación 13+.",
+    h_has="Qué contiene la app",
+    has=["Solo lo que la persona escribe, dibuja o agrega a sus propios cuadernos, como PDF, imágenes y grabaciones.", "Portadas, plantillas de página, pinceles, stickers y tipografías incluidas, sin violencia, contenido sexual, groserías, drogas, apuestas ni otros temas para adultos."],
+    h_not="Qué no tiene la app",
+    nots=["Sin chat, mensajes, funciones sociales ni intercambio con otros usuarios.", "Sin navegador web y sin solicitudes web.", "Sin anuncios y sin compras dentro de la app.", "Sin cuenta, sin acceso a la ubicación y sin recopilación de datos personales."],
+    h_why="Por qué 13+",
+    why="Nada en la app es inadecuado para niños más pequeños. La clasificación 13+ es una decisión del desarrollador: la app no está diseñada ni probada para niños, y su política de privacidad no cubre a menores de 13 años.",
+    h_parents="Para madres, padres y tutores",
+    parents="Las notas se quedan en el dispositivo. Puedes limitar la cámara, el micrófono, las fotos y las notificaciones en Configuración (Ajustes) del dispositivo, y usar Tiempo en pantalla para decidir qué apps puede usar un niño.",
+    contact="Preguntas:",
+)
+AGE["pt"] = dict(
+    title="Idade recomendada: BetterNotes", h1="Idade recomendada",
+    updated="Última atualização: {d}.",
+    intro="Esta página é sobre o BetterNotes para iPad e iPhone. BetterNotes é um app de notas e anotação de PDF. Ele é destinado a pessoas com 13 anos ou mais, e na App Store tem a classificação 13+.",
+    h_has="O que o app contém",
+    has=["Somente o que a pessoa escreve, desenha ou adiciona aos próprios cadernos, como PDFs, imagens e gravações.", "Capas, modelos de página, pincéis, adesivos e fontes incluídos, sem violência, conteúdo sexual, palavrões, drogas, apostas ou outros temas adultos."],
+    h_not="O que o app não tem",
+    nots=["Sem chat, mensagens, recursos sociais ou compartilhamento com outros usuários.", "Sem navegador web e sem solicitações web.", "Sem anúncios e sem compras dentro do app.", "Sem conta, sem acesso à localização e sem coleta de dados pessoais."],
+    h_why="Por que 13+",
+    why="Nada no app é inadequado para crianças menores. A classificação 13+ é uma escolha do desenvolvedor: o app não foi projetado nem testado para crianças, e sua política de privacidade não cobre menores de 13 anos.",
+    h_parents="Para pais e responsáveis",
+    parents="As notas ficam no dispositivo. Você pode limitar a câmera, o microfone, as fotos e as notificações nos Ajustes do dispositivo e usar o Tempo de Uso para controlar quais apps uma criança pode usar.",
+    contact="Dúvidas:",
+)
+UPDATED_AGE = {"en": "26 December 2026", "es": "26 de diciembre de 2026", "pt": "26 de dezembro de 2026"}
 
 TAB_COLORS = ("--draw", "--insert", "--aids", "--pages")
 SHOTS = ("library", "new-notebook", "planner", "selection")
@@ -274,7 +320,7 @@ def footer(lang):
     up = "" if lang["prefix"] == "" else "../"
     return f"""<footer><div class="wrap">
   <span>© 2026 BetterNotes. {lang['rights']}</span>
-  <span><a href="privacy.html">{lang['policies'][0]}</a> · <a href="privacy-ios.html">{lang['policies'][1]}</a> · <a href="mailto:{EMAIL}">{lang['contact']}: {EMAIL}</a></span>
+  <span><a href="privacy.html">{lang['policies'][0]}</a> · <a href="privacy-ios.html">{lang['policies'][1]}</a> · <a href="age-rating.html">{AGE[lang['code']]['h1']}</a> · <a href="mailto:{EMAIL}">{lang['contact']}: {EMAIL}</a></span>
   <span class="small">{lang['fonts']} <a href="{up}fonts/OFL.txt">OFL</a><br>{lang['marks']}</span>
 </div></footer>
 </body>
@@ -369,10 +415,32 @@ def privacy(lang, ios=False):
 </article></main>
 """ + footer(lang)
 
+def age(lang):
+    t = AGE[lang["code"]]
+    has = "".join(f"<li>{e(x)}</li>" for x in t["has"])
+    nots = "".join(f"<li>{e(x)}</li>" for x in t["nots"])
+    return head(lang, t["title"], "") + header(lang, "age-rating.html") + f"""
+<main class="wrap"><article>
+<h1>{e(t['h1'])}</h1>
+<p class="updated">{e(t['updated'].format(d=UPDATED_AGE[lang['code']]))}</p>
+<p>{e(t['intro'])}</p>
+<h2>{e(t['h_has'])}</h2>
+<ul>{has}</ul>
+<h2>{e(t['h_not'])}</h2>
+<ul>{nots}</ul>
+<h2>{e(t['h_why'])}</h2>
+<p>{e(t['why'])}</p>
+<h2>{e(t['h_parents'])}</h2>
+<p>{e(t['parents'])}</p>
+<p>{e(t['contact'])} <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+</article></main>
+""" + footer(lang)
+
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for lang in L.values():
     d = os.path.join(root, lang["prefix"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(index(lang))
     open(os.path.join(d, "privacy.html"), "w", encoding="utf-8").write(privacy(lang))
     open(os.path.join(d, "privacy-ios.html"), "w", encoding="utf-8").write(privacy(lang, ios=True))
+    open(os.path.join(d, "age-rating.html"), "w", encoding="utf-8").write(age(lang))
 print("built", ", ".join(L))
