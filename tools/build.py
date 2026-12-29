@@ -5,10 +5,14 @@ import html, os
 
 EMAIL = "ramblaapps@gmail.com"
 # Store pages. While one is empty its badge is a dead link and the home page says "Coming soon".
-# Country-neutral App Store link: Apple opens each visitor's own storefront.
-STORES = {"apple": "https://apps.apple.com/app/id6852557644", "play": ""}
-# Language asked of the App Store page per site version ("" keeps the storefront's own).
-APPLE_LANG = {"en": "", "es": "es-MX", "pt": "pt-BR"}
+# Country-neutral store links: each store opens the visitor's own country.
+STORES = {"apple": "https://apps.apple.com/app/id6852557644",
+          "play": "https://play.google.com/store/apps/details?id=app.betternotes.p"}
+# Language asked of each store page per site version ("" keeps the visitor's own).
+STORE_LANG = {
+    "apple": ("l", {"en": "", "es": "es-MX", "pt": "pt-BR"}),
+    "play": ("hl", {"en": "", "es": "es_419", "pt": "pt_BR"}),
+}
 UPDATED = {"en": "18 December 2026", "es": "18 de diciembre de 2026", "pt": "18 de dezembro de 2026"}
 UPDATED_IOS = {"en": "26 December 2026", "es": "26 de diciembre de 2026", "pt": "26 de dezembro de 2026"}
 
@@ -335,8 +339,9 @@ def badges(lang):
     up = "" if lang["prefix"] == "" else "../"
     def badge(store, art):
         url = STORES[store]
-        if url and store == "apple" and APPLE_LANG[lang["code"]]:
-            url += "?l=" + APPLE_LANG[lang["code"]]
+        key, codes = STORE_LANG[store]
+        if url and codes[lang["code"]]:
+            url += ("&" if "?" in url else "?") + key + "=" + codes[lang["code"]]
         go = f'href="{e(url)}"' if url else 'role="link" aria-disabled="true"'
         return f'<a class="badge" {go}><img src="{up}img/{art}" alt="{e(lang[store])}" height="50"></a>'
     # The stores' own artwork, Apple's first in the row, as Apple asks. Never redraw or translate it by hand.
