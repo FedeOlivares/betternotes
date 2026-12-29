@@ -5,7 +5,7 @@ import html, os
 
 EMAIL = "ramblaapps@gmail.com"
 # Store pages. While one is empty its badge is a dead link and the home page says "Coming soon".
-STORES = {"apple": "", "play": ""}
+STORES = {"apple": "https://apps.apple.com/uy/app/betternotes-notes-pdf/id6852557644?l=es-MX", "play": ""}
 UPDATED = {"en": "18 December 2026", "es": "18 de diciembre de 2026", "pt": "18 de dezembro de 2026"}
 UPDATED_IOS = {"en": "26 December 2026", "es": "26 de diciembre de 2026", "pt": "26 de dezembro de 2026"}
 
